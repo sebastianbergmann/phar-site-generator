@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f4191f0e707c92326fbbd148bc7d9bb3",
+    "content-hash": "56764eb25835869a72faf62eae0c92bd",
     "packages": [
         {
             "name": "phpunit/php-text-template",
