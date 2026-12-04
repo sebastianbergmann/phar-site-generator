@@ -30,6 +30,36 @@ permissions:
   contents: read
 
 jobs:
+  dependency-validation:
+    name: Dependency Validation
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Install PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          coverage: none
+          tools: none
+
+      - name: Ensure that composer.json is valid
+        run: ./tools/composer validate --no-ansi --strict composer.json
+
+      - name: Install dependencies with Composer
+        run: ./tools/composer install --no-ansi --no-interaction --no-progress
+
+      - name: Ensure that dependencies do not have known security vulnerabilities and are not abandoned
+        run: ./tools/composer audit --no-ansi
+
   coding-guidelines:
     name: Coding Guidelines
 
@@ -57,6 +87,9 @@ jobs:
   static-analysis:
     name: Static Analysis
 
+    needs:
+      - dependency-validation
+
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -83,6 +116,9 @@ jobs:
 
   tests:
     name: Tests
+
+    needs:
+      - dependency-validation
 
     runs-on: ubuntu-latest
     timeout-minutes: 5
