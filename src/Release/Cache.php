@@ -188,7 +188,12 @@ final class Cache
             return;
         }
 
-        $error = error_get_last();
+        $error   = error_get_last();
+        $message = 'unknown error';
+
+        if ($error !== null) {
+            $message = preg_replace('/^\w+\(.*?\): /', '', $error['message']);
+        }
 
         @unlink($temporaryFile);
 
@@ -196,7 +201,7 @@ final class Cache
             sprintf(
                 'Cache file "%s" could not be written: %s',
                 $filename,
-                $error !== null ? preg_replace('/^\w+\(.*?\): /', '', $error['message']) : 'unknown error',
+                $message,
             ),
         );
     }

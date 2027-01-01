@@ -252,7 +252,13 @@ EOT,
         assert($files !== false);
 
         foreach ($files as $file) {
-            is_dir($file) ? rmdir($file) : unlink($file);
+            if (is_dir($file)) {
+                rmdir($file);
+
+                continue;
+            }
+
+            unlink($file);
         }
 
         rmdir($this->directory);

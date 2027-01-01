@@ -149,8 +149,8 @@ final readonly class PharReader
     {
         $contents = match ($flags & self::COMPRESSION_MASK) {
             self::COMPRESSION_NONE  => $data,
-            self::COMPRESSION_GZIP  => function_exists('gzinflate') ? @gzinflate($data) : false,
-            self::COMPRESSION_BZIP2 => function_exists('bzdecompress') ? @bzdecompress($data) : false,
+            self::COMPRESSION_GZIP  => $this->decompressGzip($data),
+            self::COMPRESSION_BZIP2 => $this->decompressBzip2($data),
             default                 => false,
         };
 
@@ -159,6 +159,24 @@ final readonly class PharReader
         }
 
         return $contents;
+    }
+
+    private function decompressGzip(string $data): false|string
+    {
+        if (!function_exists('gzinflate')) {
+            return false;
+        }
+
+        return @gzinflate($data);
+    }
+
+    private function decompressBzip2(string $data): false|int|string
+    {
+        if (!function_exists('bzdecompress')) {
+            return false;
+        }
+
+        return @bzdecompress($data);
     }
 
     /**

@@ -92,7 +92,12 @@ final readonly class ApacheConfigRenderer
             return;
         }
 
-        $error = error_get_last();
+        $error   = error_get_last();
+        $message = 'unknown error';
+
+        if ($error !== null) {
+            $message = preg_replace('/^\w+\(.*?\): /', '', $error['message']);
+        }
 
         @unlink($temporaryFile);
 
@@ -100,7 +105,7 @@ final readonly class ApacheConfigRenderer
             sprintf(
                 'Apache HTTPD configuration file "%s" could not be written: %s',
                 $target,
-                $error !== null ? preg_replace('/^\w+\(.*?\): /', '', $error['message']) : 'unknown error',
+                $message,
             ),
         );
     }

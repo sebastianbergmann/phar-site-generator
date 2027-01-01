@@ -187,7 +187,11 @@ EOT;
      */
     private function quantity(int $count, string $singular, string $plural): string
     {
-        return $count . ' ' . ($count === 1 ? $singular : $plural);
+        if ($count === 1) {
+            return $count . ' ' . $singular;
+        }
+
+        return $count . ' ' . $plural;
     }
 
     private function copyAssets(string $target): void

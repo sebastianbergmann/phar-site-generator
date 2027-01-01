@@ -348,11 +348,17 @@ final class PageRenderer extends AbstractRenderer
             );
         }
 
+        $summary = count($dependencies) . ' bundled dependencies';
+
+        if (count($dependencies) === 1) {
+            $summary = '1 bundled dependency';
+        }
+
         $template = new Template(__DIR__ . '/../templates/bundled-dependencies.html');
 
         $template->setVar(
             [
-                'summary' => count($dependencies) === 1 ? '1 bundled dependency' : count($dependencies) . ' bundled dependencies',
+                'summary' => $summary,
                 'items'   => rtrim($items),
             ],
         );
