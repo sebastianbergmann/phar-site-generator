@@ -236,7 +236,7 @@ final class ReleaseCollectorTest extends TestCase
 
     private function collect(Cache $cache = new Cache): ReleaseCollection
     {
-        return (new ReleaseCollector($cache))->collect($this->directory);
+        return new ReleaseCollector($cache)->collect($this->directory);
     }
 
     private function collectOne(Cache $cache = new Cache): Release

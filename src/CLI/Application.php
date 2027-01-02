@@ -94,7 +94,7 @@ final readonly class Application
             $cache = Cache::fromFile($configuration->cacheFile());
         }
 
-        $releases = (new ReleaseCollector($cache))->collect($configuration->directory());
+        $releases = new ReleaseCollector($cache)->collect($configuration->directory());
 
         if ($configuration->hasCacheFile()) {
             $cache->save($configuration->cacheFile());
